@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fix request (fix-requests/v1 item)",
+  "type": "object",
+  "required": ["id", "filed_at", "filed_by", "severity", "blocking", "status", "owner", "site", "urls", "area", "defect", "fix"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^qc-\\d{8}-\\d{4}-[a-z0-9]+(-[a-z0-9]+)*$"},
+    "filed_at": {"type": "string", "description": "ISO 8601 with UTC offset"},
+    "filed_by": {"type": "string"},
+    "severity": {"enum": ["hard", "soft"]},
+    "blocking": {"type": "boolean", "description": "true exactly when severity is hard"},
+    "status": {"enum": ["open", "fixed_pending_verify", "resolved"]},
+    "owner": {"enum": ["dated-content", "content-art", "layout"]},
+    "site": {"type": "string"},
+    "area": {"enum": ["dates", "structured-data", "images", "copy", "markup", "cache"]},
+    "kind": {"type": "string", "description": "optional breakage kind; see qcpipe/batching.py IMMEDIATE_KINDS"},
+    "caused_by": {"type": "string", "description": "'template' marks shipper-caused defects (they gate new packs when HARD and >24h old)"},
+    "urls": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "defect": {"type": "string"},
+    "fix": {"type": "string"},
+    "fixed_at": {"type": "string"},
+    "fixed_by": {"type": "string"},
+    "fix_note": {"type": "string"},
+    "verify_urls": {"type": "array", "items": {"type": "string"}},
+    "purge_urls_for_ops": {"type": "array", "items": {"type": "string"}},
+    "resolved_at": {"type": "string"},
+    "resolved_by": {"type": "string"},
+    "resolve_note": {"type": "string"},
+    "evidence": {"type": "object"}
+  }
+}

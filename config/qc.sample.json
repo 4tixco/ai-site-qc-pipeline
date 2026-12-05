@@ -1,0 +1,44 @@
+{
+  "timezone": "America/Denver",
+  "rate_limit_per_sec": 2,
+  "max_future_years": 3,
+  "max_images_per_page": 12,
+  "banned_severity": "hard",
+  "banned_claims": ["cheap", "cheapest", "lowest", "best", "#1", "official", "guaranteed price", "no fees"],
+  "owner_routing": {
+    "dates": "dated-content",
+    "structured-data": "dated-content",
+    "cache": "dated-content",
+    "images": "content-art",
+    "copy": "content-art",
+    "markup": "layout"
+  },
+  "kinds": {
+    "http-status": "page-error",
+    "past-dates": "past-dates-on-hard-surface",
+    "image-letterbox": "wrong-image",
+    "template-leak": "page-error"
+  },
+  "sites": [
+    {
+      "name": "sample-clean",
+      "url_base": "https://sample-clean.test",
+      "public_base": "../examples/sample-site/clean/public",
+      "origin_base": "../examples/sample-site/clean/origin",
+      "paths": ["/"]
+    },
+    {
+      "name": "sample-defects",
+      "url_base": "https://sample-defects.test",
+      "public_base": "../examples/sample-site/defects/public",
+      "origin_base": "../examples/sample-site/defects/origin",
+      "paths": ["/"]
+    }
+  ],
+  "_live_site_example": {
+    "name": "my-site",
+    "public_base": "https://www.example.com",
+    "origin_base": "https://origin.internal.example.com",
+    "paths": ["/", "/venues/sample-arena/"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pipeline status (pipeline-status/v1)",
+  "type": "object",
+  "required": ["schema", "pass", "ran_at", "ok", "changed", "fixed", "blockers", "spot_checks", "qc_requested", "qc_summary"],
+  "properties": {
+    "schema": {"const": "pipeline-status/v1"},
+    "pass": {"type": "string"},
+    "ran_at": {"type": "string"},
+    "ok": {"type": "boolean"},
+    "changed": {"type": "array"},
+    "fixed": {"type": "array", "description": "ids moved to fixed_pending_verify this run"},
+    "blockers": {"type": "array"},
+    "spot_checks": {"type": "array"},
+    "qc_requested": {"type": "boolean"},
+    "qc_summary": {"type": "string"}
+  }
+}
