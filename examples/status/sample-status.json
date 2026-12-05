@@ -1,0 +1,12 @@
+{
+  "schema": "pipeline-status/v1",
+  "pass": "overnight",
+  "ran_at": "2026-12-05T04:12:00-07:00",
+  "ok": true,
+  "changed": ["sample-clean: footer date, 2 new events", "sample-defects: list rebuilt"],
+  "fixed": ["qc-20261204-0600-sample-defects-images-hard"],
+  "blockers": [],
+  "spot_checks": ["sample-clean / HTTP 200", "sample-defects / HTTP 200"],
+  "qc_requested": true,
+  "qc_summary": "Overnight ship touched both sample sites. Re-check the tile fix on sample-defects first."
+}
