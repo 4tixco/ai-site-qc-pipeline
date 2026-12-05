@@ -1,0 +1,2 @@
+# Standard library only (Python 3.10+). PNG images are checked with no dependencies.
+# Optional: `pip install pillow` lets the image check read JPEG and WebP as well.
