@@ -1,0 +1,16 @@
+# generated sample images (made by scripts/make_sample_site.py)
+examples/**/*.png
+
+# python / local state
+__pycache__/
+*.pyc
+*.bak-*
+.queue-*.tmp
+
+# secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_*
